@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es-AR" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VICE — Tienda gaming para LATAM (ARS)</title>
+    <meta
+      name="description"
+      content="VICE — Tienda gaming para LATAM con operación centralizada 100% digital y lanzamiento inicial en Argentina. Monedas virtuales, recargas y tarjetas digitales con precios vigentes en ARS."
+    />
+    <meta property="og:title" content="VICE — Tienda gaming para LATAM (ARS)" />
+    <meta
+      property="og:description"
+      content="VICE — Tienda gaming para LATAM con operación centralizada 100% digital y lanzamiento inicial en Argentina. Monedas virtuales, recargas y tarjetas digitales con precios vigentes en ARS."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        try {
+          var raw = window.localStorage.getItem('vice_preferences_v1');
+          var parsed = raw ? JSON.parse(raw) : null;
+          var theme = parsed && parsed.theme === 'dark' ? 'dark' : 'light';
+          var motionPref = parsed && parsed.motion === 'reduce' ? 'reduce' : 'system';
+          var htmlLang = parsed && parsed.language === 'en' ? 'en' : 'es-AR';
+          var osReduced =
+            window.matchMedia &&
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var root = document.documentElement;
+          root.lang = htmlLang;
+          root.dataset.theme = theme;
+          root.classList.toggle('dark', theme === 'dark');
+          root.style.colorScheme = theme;
+          root.dataset.motion = osReduced || motionPref === 'reduce' ? 'reduced' : 'full';
+        } catch (e) {
+          document.documentElement.lang = 'es-AR';
+          document.documentElement.dataset.theme = 'light';
+          document.documentElement.classList.remove('dark');
+          document.documentElement.style.colorScheme = 'light';
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800;1,900&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

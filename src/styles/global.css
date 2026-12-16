@@ -1,0 +1,321 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@import "./tokens.css";
+
+@layer base {
+  html {
+    background-color: var(--vice-bg);
+    color: var(--vice-text);
+    font-family: var(--vice-font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    caret-color: var(--vice-violet);
+    scrollbar-color: var(--vice-border-strong) var(--vice-bg-alt);
+    scrollbar-width: thin;
+    transition:
+      background-color 220ms var(--vice-ease-out),
+      color 220ms var(--vice-ease-out);
+  }
+
+  :root[data-theme='dark'] {
+    caret-color: var(--vice-yellow);
+  }
+
+  ::selection {
+    background-color: var(--vice-yellow);
+    color: var(--vice-navy);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--vice-bg);
+    color: var(--vice-text);
+    overflow-x: clip;
+    transition:
+      background-color 220ms var(--vice-ease-out),
+      color 220ms var(--vice-ease-out);
+  }
+
+  a {
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1.5px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--vice-font-display);
+    color: inherit;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--vice-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .vice-surface-navy :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline-color: var(--vice-focus-ring-dark);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--vice-bg-alt);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--vice-border-strong);
+    border-radius: 999px;
+    border: 2px solid var(--vice-bg-alt);
+  }
+}
+
+/* ==========================================================================
+   VICE — TIPOGRAFÍA DE ALTA PRECISIÓN EDITORIAL
+   ========================================================================== */
+
+.vice-display {
+  font-family: var(--vice-font-display);
+}
+
+.vice-font-comic {
+  font-family: var(--vice-font-comic);
+  font-style: italic;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.012em;
+  line-height: 0.94;
+}
+
+.vice-heading-1 {
+  font-family: var(--vice-font-display);
+  font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+}
+
+.vice-heading-2 {
+  font-family: var(--vice-font-display);
+  font-size: clamp(1.55rem, 2.8vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.vice-heading-3 {
+  font-family: var(--vice-font-display);
+  font-size: clamp(1.06rem, 1.4vw, 1.22rem);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+}
+
+.vice-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Filete editorial superior para cabeceras sin eyebrows genéricos */
+.vice-editorial-rule {
+  position: relative;
+  padding-top: 0.875rem;
+}
+
+.vice-editorial-rule::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2.25rem;
+  height: 2.5px;
+  background-color: var(--vice-text);
+}
+
+/* ==========================================================================
+   SUPERFICIES SEMÁNTICAS (UNA SOLA DECLARACIÓN DE ELEVACIÓN LIMPIA)
+   ========================================================================== */
+
+.vice-panel {
+  border: 1px solid var(--vice-border);
+  background-color: var(--vice-surface);
+  color: var(--vice-text);
+  transition:
+    background-color 200ms var(--vice-ease-out),
+    border-color 200ms var(--vice-ease-out),
+    color 200ms var(--vice-ease-out);
+}
+
+.vice-panel-elevated {
+  border: 1px solid var(--vice-border-subtle);
+  background-color: var(--vice-surface-elevated);
+  color: var(--vice-text);
+  box-shadow: var(--vice-shadow-sm);
+  transition:
+    background-color 200ms var(--vice-ease-out),
+    border-color 200ms var(--vice-ease-out),
+    box-shadow 200ms var(--vice-ease-spring),
+    color 200ms var(--vice-ease-out);
+}
+
+.vice-panel-dark {
+  border: 1px solid var(--vice-border-dark-hairline);
+  background-color: var(--vice-navy-elevated);
+  color: var(--vice-cream);
+  box-shadow: var(--vice-shadow-md);
+}
+
+/* Acento táctil reservado estrictamente a CTAs primarios */
+.vice-cta-tactile {
+  border: 1.5px solid rgba(10, 15, 31, 0.94);
+  box-shadow: 0 2.5px 0 rgba(10, 15, 31, 0.94), 0 8px 16px -6px rgba(247, 201, 72, 0.28);
+  transition:
+    transform var(--vice-duration-fast) var(--vice-ease-spring),
+    box-shadow var(--vice-duration-fast) var(--vice-ease-spring),
+    background-color var(--vice-duration-fast) ease,
+    color var(--vice-duration-fast) ease;
+}
+
+.vice-cta-tactile:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 4px 0 rgba(10, 15, 31, 0.96), 0 12px 18px -6px rgba(247, 201, 72, 0.36);
+}
+
+.vice-cta-tactile:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 rgba(10, 15, 31, 0.96);
+}
+
+/* Trama editorial de archivo */
+.vice-halftone-subtle {
+  background-image: radial-gradient(rgba(20, 27, 52, 0.045) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+:root[data-theme='dark'] .vice-halftone-subtle {
+  background-image: radial-gradient(rgba(250, 245, 232, 0.045) 1px, transparent 1px);
+}
+
+.vice-halftone-navy {
+  background-image: radial-gradient(rgba(250, 245, 232, 0.055) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* ==========================================================================
+   SKIP LINK DE ACCESIBILIDAD
+   ========================================================================== */
+
+.vice-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  border-radius: 8px;
+  background-color: var(--vice-yellow);
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: var(--vice-navy);
+  box-shadow: var(--vice-shadow-md);
+}
+
+.vice-skip-link:focus,
+.vice-skip-link:focus-visible {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* ==========================================================================
+   CONTROLES DE FORMULARIO Y FILTRO SEMÁNTICOS
+   ========================================================================== */
+
+@layer components {
+  .vice-input,
+  .vice-select {
+    width: 100%;
+    min-height: 44px;
+    border-radius: 10px;
+    border: 1px solid var(--vice-input-border);
+    background-color: var(--vice-input-bg);
+    padding: 0.625rem 0.9rem;
+    font-family: var(--vice-font-body);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--vice-text);
+    transition:
+      border-color var(--vice-duration-fast) ease,
+      box-shadow var(--vice-duration-fast) ease,
+      background-color var(--vice-duration-fast) ease,
+      color var(--vice-duration-fast) ease;
+  }
+
+  .vice-input::placeholder {
+    color: var(--vice-text-muted);
+    font-weight: 500;
+  }
+
+  .vice-input:hover,
+  .vice-select:hover {
+    border-color: var(--vice-input-border-hover);
+  }
+
+  .vice-input:focus-visible,
+  .vice-select:focus-visible {
+    border-color: var(--vice-violet);
+    box-shadow: 0 0 0 3px rgba(107, 63, 160, 0.16);
+    outline: none;
+  }
+
+  :root[data-theme='dark'] .vice-input:focus-visible,
+  :root[data-theme='dark'] .vice-select:focus-visible {
+    border-color: var(--vice-cyan);
+    box-shadow: 0 0 0 3px rgba(47, 212, 224, 0.18);
+  }
+
+  .vice-input[aria-invalid='true'] {
+    border-color: var(--vice-error);
+    background-color: var(--vice-error-tint);
+  }
+}
+
+/* ==========================================================================
+   ACCESIBILIDAD — MOVIMIENTO REDUCIDO (SISTEMA + AJUSTES DE VICE)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:root[data-motion='reduced'] {
+  scroll-behavior: auto;
+}
+
+:root[data-motion='reduced'] *,
+:root[data-motion='reduced'] *::before,
+:root[data-motion='reduced'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}

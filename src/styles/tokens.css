@@ -1,0 +1,178 @@
+:root {
+  /* ==========================================================================
+     FROZEN FOUNDATION TOKENS — VICE v5.0 (Anti-AI & Creative Direction Remaster)
+     ========================================================================== */
+  --color-primary: #141B34;
+  --color-accent: #F7C948;
+  --color-bg: #FAF5E8;
+  --color-surface: #FFFDF8;
+  --font-heading: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius: 12px;
+  --spacing-base: 8px;
+
+  /* Paleta de marca fija VICE (invariable entre temas) */
+  --vice-cream: #FAF5E8;
+  --vice-paper: #FFFDF8;
+  --vice-navy-obsidian: #090D1C;
+  --vice-navy-deep: #0E1326;
+  --vice-navy: #141B34;
+  --vice-navy-elevated: #18213F;
+  --vice-navy-soft: #2D3554;
+  --vice-navy-muted: #525B78;
+  --vice-violet-deep: #1B1334;
+
+  --vice-sky: #4FA8E8;
+  --vice-sky-soft: #99CEF4;
+  --vice-cyan: #2FD4E0;
+  --vice-violet: #6B3FA0;
+  --vice-violet-hover: #58308A;
+  --vice-lavender: #B89CE8;
+  --vice-yellow: #F7C948;
+  --vice-yellow-hover: #F9D464;
+  --vice-orange: #F26B2E;
+  --vice-orange-hover: #DC5A1F;
+
+  /* Escala arquitectónica de radios (12–16px en contenedores, sin "almohadas" SaaS) */
+  --vice-radius-xs: 6px;
+  --vice-radius-sm: 8px;
+  --vice-radius-md: 12px;
+  --vice-radius-lg: 14px;
+  --vice-radius-xl: 16px;
+
+  /* Tipografía */
+  --vice-font-comic: 'Barlow Condensed', 'Bricolage Grotesque', system-ui, sans-serif;
+  --vice-font-display: var(--font-heading);
+  --vice-font-body: var(--font-body);
+
+  /* Curvas físicas y tiempos */
+  --vice-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --vice-ease-spring: cubic-bezier(0.25, 1, 0.5, 1);
+  --vice-duration-fast: 150ms;
+  --vice-duration-base: 220ms;
+
+  /* ==========================================================================
+     TOKENS SEMÁNTICOS — TEMA CLARO EDITORIAL (PREDETERMINADO LIGHT-FIRST)
+     Papel de archivo cálido, tinta navy de alto contraste AAA/AA, elevación nítida
+     ========================================================================== */
+  --vice-bg: #FAF5E8;
+  --vice-bg-alt: #F2ECE0;
+  --vice-bg-violet: #EFE9F8;
+  --vice-surface: #FFFDF8;
+  --vice-surface-elevated: #FFFDF8;
+  --vice-surface-subtle: #F3EDE1;
+  --vice-surface-warm: #F6EFE0;
+  --vice-surface-glass: rgba(255, 253, 248, 0.94);
+
+  --vice-text: #141B34;
+  --vice-text-soft: #2B3350;
+  --vice-text-muted: #505975;
+  --vice-text-accent-violet: #633796;
+  --vice-text-accent-cyan: #0A727C;
+  --vice-text-accent-sky: #1B68A8;
+  --vice-text-accent-gold: #8A6100;
+
+  --vice-sky-tint: #E9F4FC;
+  --vice-cyan-tint: #E3F7F9;
+  --vice-lavender-tint: #F2ECFA;
+  --vice-yellow-tint: #FDF5D9;
+  --vice-orange-tint: #FDEEE7;
+  --vice-tint-sky: var(--vice-sky-tint);
+  --vice-tint-cyan: var(--vice-cyan-tint);
+  --vice-tint-violet: var(--vice-lavender-tint);
+  --vice-tint-yellow: var(--vice-yellow-tint);
+  --vice-tint-orange: var(--vice-orange-tint);
+  --vice-success: #0F766E;
+  --vice-success-tint: #E6F7F5;
+  --vice-error: #C22D2D;
+  --vice-error-tint: #FDECEC;
+
+  --vice-disabled-bg: #E8E2D4;
+  --vice-disabled-text: #525A75;
+
+  --vice-border: rgba(20, 27, 52, 0.14);
+  --vice-border-hairline: rgba(20, 27, 52, 0.11);
+  --vice-border-subtle: rgba(20, 27, 52, 0.17);
+  --vice-border-strong: rgba(20, 27, 52, 0.32);
+  --vice-border-dark-hairline: rgba(250, 245, 232, 0.14);
+
+  --vice-control-active-bg: #141B34;
+  --vice-control-active-text: #FAF5E8;
+  --vice-input-bg: #FFFDF8;
+  --vice-input-border: rgba(20, 27, 52, 0.22);
+  --vice-input-border-hover: rgba(20, 27, 52, 0.38);
+
+  /* Sombras físicas cortas (blur <= 20px, tacto editorial en lugar de halo difuso SaaS) */
+  --vice-shadow-xs: 0 1px 2px rgba(20, 27, 52, 0.06);
+  --vice-shadow-sm: 0 2px 0 rgba(20, 27, 52, 0.06), 0 6px 14px -6px rgba(20, 27, 52, 0.09);
+  --vice-shadow-md: 0 3px 0 rgba(20, 27, 52, 0.09), 0 12px 20px -8px rgba(20, 27, 52, 0.14);
+  --vice-shadow-lg: 0 4px 0 rgba(14, 19, 38, 0.16), 0 16px 20px -8px rgba(14, 19, 38, 0.2);
+
+  --vice-focus-ring: #6B3FA0;
+  --vice-focus-ring-dark: #F7C948;
+}
+
+/* ==========================================================================
+   TOKENS SEMÁNTICOS — TEMA OSCURO (NOCHE EN LA CIUDADELA)
+   Superficies índigo-obsidiana graduadas + tinta crema cálida AAA/AA
+   ========================================================================== */
+:root[data-theme='dark'] {
+  --color-primary: #FAF5E8;
+  --color-bg: #0A0F1F;
+  --color-surface: #131A33;
+
+  --vice-bg: #0A0F1F;
+  --vice-bg-alt: #0E152B;
+  --vice-bg-violet: #15112C;
+  --vice-surface: #131A33;
+  --vice-surface-elevated: #182242;
+  --vice-surface-subtle: #10172E;
+  --vice-surface-warm: #161F3B;
+  --vice-surface-glass: rgba(13, 18, 36, 0.9);
+
+  --vice-text: #FAF5E8;
+  --vice-text-soft: #D7D3C8;
+  --vice-text-muted: #9BA6C4;
+  --vice-text-accent-violet: #CCB5F4;
+  --vice-text-accent-cyan: #2FD4E0;
+  --vice-text-accent-sky: #7CC2F5;
+  --vice-text-accent-gold: #F7C948;
+
+  --vice-sky-tint: rgba(79, 168, 232, 0.14);
+  --vice-cyan-tint: rgba(47, 212, 224, 0.14);
+  --vice-lavender-tint: rgba(184, 156, 232, 0.15);
+  --vice-yellow-tint: rgba(247, 201, 72, 0.14);
+  --vice-orange-tint: rgba(242, 107, 46, 0.16);
+  --vice-tint-sky: var(--vice-sky-tint);
+  --vice-tint-cyan: var(--vice-cyan-tint);
+  --vice-tint-violet: var(--vice-lavender-tint);
+  --vice-tint-yellow: var(--vice-yellow-tint);
+  --vice-tint-orange: var(--vice-orange-tint);
+  --vice-success: #34D399;
+  --vice-success-tint: rgba(52, 211, 153, 0.14);
+  --vice-error: #FB7185;
+  --vice-error-tint: rgba(251, 113, 133, 0.14);
+
+  --vice-disabled-bg: #1B233D;
+  --vice-disabled-text: #8D98B6;
+
+  --vice-border: rgba(250, 245, 232, 0.13);
+  --vice-border-hairline: rgba(250, 245, 232, 0.1);
+  --vice-border-subtle: rgba(250, 245, 232, 0.17);
+  --vice-border-strong: rgba(250, 245, 232, 0.32);
+  --vice-border-dark-hairline: rgba(250, 245, 232, 0.14);
+
+  --vice-control-active-bg: #F7C948;
+  --vice-control-active-text: #141B34;
+  --vice-input-bg: #10172E;
+  --vice-input-border: rgba(250, 245, 232, 0.2);
+  --vice-input-border-hover: rgba(250, 245, 232, 0.36);
+
+  --vice-shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --vice-shadow-sm: 0 2px 0 rgba(0, 0, 0, 0.38), 0 8px 16px -6px rgba(0, 0, 0, 0.45);
+  --vice-shadow-md: 0 3px 0 rgba(0, 0, 0, 0.45), 0 14px 20px -8px rgba(0, 0, 0, 0.56);
+  --vice-shadow-lg: 0 4px 0 rgba(0, 0, 0, 0.55), 0 18px 20px -8px rgba(0, 0, 0, 0.68);
+
+  --vice-focus-ring: #F7C948;
+  --vice-focus-ring-dark: #F7C948;
+}

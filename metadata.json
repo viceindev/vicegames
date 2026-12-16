@@ -1,0 +1,6 @@
+{
+  "name": "VICE — Tienda Digital Gaming",
+  "description": "VICE — Tienda gaming para LATAM con operación centralizada 100% digital, lanzamiento inicial en Argentina (ARS) e identidad editorial.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
